@@ -60,11 +60,25 @@
     });
     wmsLayer2.addTo(map);
 
-    var wmsLayer3 = L.Geoserver.wms("http://localhost:8080/geoserver/wms", {
-      layers: "pgweb:kantor_banyumas",
-      transparent: true,
+    // var wmsLayer3 = L.Geoserver.wms("http://localhost:8080/geoserver/wms", {
+    //   layers: "	pgweb:titik_penduduk",
+    //   transparent: true,
+    // });
+    // wmsLayer3.addTo(map);
+
+    var wfsTitik = L.Geoserver.wfs("http://localhost:8080/geoserver/wfs", {
+      layers: "pgweb:titik_penduduk",
+      onEachFeature: function (feature, layer) {
+        layer.bindPopup(
+          "<b>Kecamatan:</b> " + feature.properties.WADMKC + "<br>" +
+          "<b>Kode BPS:</b> " + feature.properties.KDCBPS + "<br>" +
+          "<b>Jumlah Penduduk:</b> " +
+          Number(feature.properties.Penduduk).toLocaleString("id-ID") +
+          " jiwa"
+        );
+      },
     });
-    wmsLayer3.addTo(map);
+    wfsTitik.addTo(map);
 
     // Legenda 1: Batas Kecamatan
     var layerLegend1 = L.Geoserver.legend("http://localhost:8080/geoserver/wms", {
